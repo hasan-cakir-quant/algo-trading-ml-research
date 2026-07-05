@@ -1,0 +1,37 @@
+# ---- Data & model artifacts (not tracked in this repo) ----
+# Historical market data
+*.csv
+Historical Data/
+HistoricalDataLongerPeriod/
+# Trained models / scalers and result exports
+*.pkl
+*.joblib
+*.xlsx
+*.xls
+LiveModels/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+env/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Secrets / local config ----
+.env
+*.env
+secrets.*
+credentials.*
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

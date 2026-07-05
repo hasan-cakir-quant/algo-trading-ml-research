@@ -1,0 +1,25 @@
+# Core data / numerical stack
+pandas
+numpy
+openpyxl            # Excel I/O (.xlsx)
+
+# Machine learning
+scikit-learn
+xgboost
+tensorflow          # LSTM experiments (lstm-return, lstm-test)
+joblib              # model/scaler (de)serialization
+
+# Market data / broker connectivity
+ib_insync           # Interactive Brokers (high-level, async)
+ibapi               # Interactive Brokers native TWS API
+nest_asyncio        # allows ib_insync event loop inside notebooks
+yfinance            # Yahoo Finance historical data
+pandas-datareader
+requests
+
+# Visualization
+matplotlib
+seaborn
+
+# Live signal notification
+jinja2              # HTML email templating
