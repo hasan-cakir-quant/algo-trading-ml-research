@@ -33,6 +33,47 @@ model training & backtesting → pairs-trading studies → a live signal-generat
 
 ---
 
+## Architecture
+
+The project follows a linear research-to-production flow. Reusable logic lives in the
+**`hcustom`** library; notebooks and `live.py` orchestrate it. Data and model artifacts
+(dashed stores) are git-ignored and regenerated locally.
+
+```mermaid
+flowchart TB
+    subgraph SRC["📡 Data Source"]
+        IBKR["Interactive Brokers<br/>TWS / IB Gateway"]
+    end
+
+    subgraph S1["1 · Data Collection"]
+        DL["ibkr-historical-data-downloader<br/>ibkr-native-api-data-fetcher"]
+        HD[["Historical CSVs<br/>(git-ignored)"]]
+    end
+
+    subgraph S2["2 · Feature Engineering & Modeling"]
+        IND["hcustom_indicator<br/>volume_profile · pivot_high_low"]
+        WR["hcustom_ml.data_wrangling<br/>resample · POC / VWAP / CMF · lags"]
+        SCAL["hcustom_helper.custom_scaler<br/>rolling time-series scaling"]
+        ML["hcustom_ml.ml_helper<br/>logistic regression · walk-forward backtest"]
+        NB["Research notebooks<br/>classification · LSTM · pairs"]
+        MODELS[["Trained models<br/>LiveModels/*.pkl (git-ignored)"]]
+    end
+
+    subgraph S3["3 · Live Signal Pipeline"]
+        RUN["ml-tests/live.py<br/>load models → score symbols"]
+        MAIL["hcustom_helper.email_helper<br/>Gmail SMTP"]
+        ALERT["📧 Signal alert"]
+    end
+
+    IBKR -->|"hcustom_data"| DL --> HD
+    HD --> IND --> WR --> SCAL --> ML --> NB --> MODELS
+    MODELS --> RUN
+    IBKR -. fresh bars .-> RUN
+    RUN --> MAIL --> ALERT
+```
+
+---
+
 ## Repository structure
 
 ```
